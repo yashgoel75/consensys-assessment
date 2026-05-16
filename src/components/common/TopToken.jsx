@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
+import { useDispatch } from "react-redux";
+import { setSelectedToken } from "../../redux/actions/tokenAction";
 import { checkImg } from "../../utils/funcs";
 import { svg2img } from "../../utils/randomAvatar";
 import { removeW } from "../../utils/funcs";
@@ -6,6 +8,7 @@ import { removeW } from "../../utils/funcs";
 const TopToken = ({ itemData }) => {
   const [imageExists, setImageExists] = useState(false);
   const tokenRef = useRef(null);
+  const dispatch = useDispatch();
 
   // useEffect(() => {
   //   checkImg(
@@ -30,8 +33,12 @@ const TopToken = ({ itemData }) => {
     }
   }, [itemData.symbol]);
 
+  const handleTokenClick = () => {
+    dispatch(setSelectedToken(itemData));
+  };
+
   return (
-    <div ref={tokenRef} className="token-item font-header top-token">
+    <div ref={tokenRef} className="token-item font-header top-token" onClick={handleTokenClick} style={{ cursor: "pointer" }}>
       <div className="token-element">{itemData.num}</div>
       <img
         className="token-element"

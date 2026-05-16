@@ -106,6 +106,14 @@ const TokenList = () => {
     };
   }, []);
 
+  const selectedToken = useSelector((state) => state.tokenReducer.selectedToken);
+
+  useEffect(() => {
+    if (selectedToken) {
+      handleSaveClick();
+    }
+  }, [selectedToken]);
+
   return (
     <div className="tokenlist-background font-header">
       <img

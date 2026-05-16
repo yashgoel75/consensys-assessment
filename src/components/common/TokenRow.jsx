@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { setSelectedToken } from "../../redux/actions/tokenAction";
 import { checkImg, formatNumber } from "../../utils/funcs";
 import { svg2img } from "../../utils/randomAvatar";
 import { green } from "@mui/material/colors";
@@ -7,6 +9,7 @@ import "./style.css";
 
 const TokenRow = ({ data }) => {
   const [imageExists, setImageExists] = useState(false);
+  const dispatch = useDispatch();
 
   // useEffect(() => {
   //   checkImg(
@@ -21,8 +24,12 @@ const TokenRow = ({ data }) => {
   //     });
   // }, [data.symbol]);
 
+  const handleRowClick = () => {
+    dispatch(setSelectedToken(data));
+  };
+
   return (
-    <tr>
+    <tr onClick={handleRowClick} style={{ cursor: "pointer" }}>
       <td
         style={{
           display: "flex",

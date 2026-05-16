@@ -21,8 +21,15 @@ const TokenBar = () => {
   const tokenList = useSelector((state) => state.tokenReducer.tokenList);
   const loading = useSelector((state) => state.tokenReducer.loading);
   const error = useSelector((state) => state.tokenReducer.error);
+  const selectedToken = useSelector((state) => state.tokenReducer.selectedToken);
 
   const [isDivVisible, setIsDivVisible] = useState(false);
+
+  useEffect(() => {
+    if (selectedToken) {
+      setIsDivVisible(false);
+    }
+  }, [selectedToken]);
 
   const toggleDivVisibility = () => {
     setIsDivVisible(!isDivVisible);
